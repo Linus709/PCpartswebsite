@@ -1,31 +1,60 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session, url_for
 from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
+app.config['DEBUG'] = True
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://linuss:6548@10.200.3.16:3306/PCdatabaseflask'
-app.config['SQLALCHEMY_TRAACK_MODIFICATIONS'] = False
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
 
-class users(db.Model):
-    id = db.Column(db.integer, primarykey=True)
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
     #setter fast id på hver kolonne med username password osv.
-    username = db.Column(db.string(100) uniqe=True, nullable=False)
-    password = db.Column(db.string(100) nullable=False)
+    username = db.Column(db.String(100), unique=True, nullable=False)
+    password = db.Column(db.String(100), nullable=False)
+
     
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
         username = request.form.get("username") 
         password = request.form.get("password")
-        gmail = request.form.get("gmail")
+        action = request.form.get("action")
+
+        if action  == "register":
+            existing_user = User.query.filter_by(username=username).first()
+            if existing_user:
+                return redirect("wrong")
+
+            if not password.isdigit():
+                return redirect("/wrong.html")
+
+            if not username.isalpha():
+                return redirect("/wrong.html")
+            
+            new_user = User(username=username, password=password)
+            db.session.add(new_user)
+            db.session.commit()
+            return redirect("/success")
+
+        elif action == "login":
+            user = User.query.filter_by(username=username).first()
+            if user and user.password == password:
+                session.clear()
+                return redirect ("/home.html")
+            else:
+                return redirect("/wrong.html")
+        
+    return render_template("page.html")
+        
 
     
 
 
-    with app.app_context():
-        db.create_all()
-        print("du har tilkobling nå")
+with app.app_context():
+    db.create_all()
+    print("du har tilkobling nå")
 
 if __name__ == "__main__":
     app.run(debug=True)
