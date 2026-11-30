@@ -1,11 +1,18 @@
 {% extends 'index.html' %}
 
 {% block head %}
-
+<title>PartPilot - Error</title>
 {% endblock %}
 
 {% block body %}
 
-<img src="{{ url_for('static', filename='Fail_stamp.jpg') }}" alt="Fail Logo" style="border: 2px solid rgb(196, 53, 53);">
+<div class="result-container wrong">
+    <img src="{{ url_for('static', filename='Fail_stamp.jpg') }}" alt="Error">
+
+    <h1>Something went wrong</h1>
+    <p>Please check your username and password and try again.</p>
+
+    <a href="/">GO BACK</a>
+</div>
 
 {% endblock %}

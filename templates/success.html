@@ -1,11 +1,18 @@
 {% extends 'index.html' %}
 
 {% block head %}
-
+<title>PartPilot - Success</title>
 {% endblock %}
 
 {% block body %}
 
-<img src="{{ url_for('static', filename='Complete.webp') }}" alt="Fail Logo" style="border: 2px solid rgb(16, 80, 16);">
+<div class="result-container success">
+    <img src="{{ url_for('static', filename='Complete.webp') }}" alt="Success">
+
+    <h1>Success!</h1>
+    <p>Your account action was completed successfully.</p>
+
+    <a href="/">CONTINUE</a>
+</div>
 
 {% endblock %}

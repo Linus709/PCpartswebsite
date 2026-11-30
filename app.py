@@ -4,6 +4,7 @@ from flask_sqlalchemy import SQLAlchemy
 app = Flask(__name__)
 app.config['DEBUG'] = True
 app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://linuss:6548@10.200.3.16:3306/PCdatabaseflask'
+app.secret_key = 'secretkey4321'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
@@ -14,7 +15,7 @@ class User(db.Model):
     username = db.Column(db.String(100), unique=True, nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
-    
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -47,6 +48,12 @@ def index():
                 return redirect("/wrong.html")
         
     return render_template("page.html")
+
+
+
+@app.route("/", methods=["GET", "POST"])
+def homepage():
+    pass
         
 
     

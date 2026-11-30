@@ -1,19 +1,18 @@
 {% extends 'index.html' %}
 
 {% block head %}
-
 {% endblock %}
 
 {% block body %}
 
 <div class="loginandregister">
     <form method="POST">
-        <p>USERNAME ID:</p>
+        <p>USERNAME:</p>
         <div>
             <input type="text" name="username" placeholder="ENTER USERNAME" maxlength="20" required>
         </div>
 
-        <p>PASSWORD ID</p>
+        <p>PASSWORD:</p>
         <div>
             <input type="password" name="password" id="password" placeholder="ENTER PASSWORD" maxlength="20" required>
         </div>
@@ -21,8 +20,8 @@
         <div>
             <button type="submit" name="action" value="register" class="crt-btn">REGISTER</button>
             <button type="submit" name="action" value="login" class="crt-btn">LOGIN</button>
-        
         </div>
     </form>
-</div>  
+</div>
+
 {% endblock %}
