@@ -1,18 +1,20 @@
-{% extends 'index.html' %}
-
-{% block head %}
-<title>PartPilot - Error</title>
-{% endblock %}
-
-{% block body %}
-
-<div class="result-container wrong">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PartPilot</title>
+</head>
+<body>
+    <div class="wrong">
+    <form method="POST">
     <img src="{{ url_for('static', filename='Fail_stamp.jpg') }}" alt="Error">
 
     <h1>Something went wrong</h1>
     <p>Please check your username and password and try again.</p>
 
     <a href="/">GO BACK</a>
+    </form>
 </div>
-
-{% endblock %}
+</body>
+</html>
