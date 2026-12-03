@@ -15,6 +15,11 @@ class User(db.Model):
     username = db.Column(db.String(100), unique=True, nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
+class log(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    model_name = db.Column(db.String(100), nullable=True)
+    history = db.Column(db.String(1000), nullable=False)
+    db_event_name = db.Column(db.String(50), nullable=False)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -23,6 +28,7 @@ def index():
         password = request.form.get("password")
         action = request.form.get("action")
 
+
         if action  == "register":
             existing_user = User.query.filter_by(username=username).first()
             if existing_user:
@@ -30,11 +36,14 @@ def index():
 
             if not password.isdigit():
                 return redirect("/wrong")
+            #spesifisrer at password må være integer
 
             if not username.isalpha():
                 return redirect("/wrong")
-            
+            #spesifisrer at username må være string
             new_user = User(username=username, password=password)
+            action = "register"
+            print("REGISTER")
             db.session.add(new_user)
             db.session.commit()
             return redirect("/success")
@@ -42,48 +51,40 @@ def index():
         elif action == "login":
             user = User.query.filter_by(username=username).first()
             if user and user.password == password:
-                session.clear()
+                action = "login"
+                print("LOGIN")
                 return redirect ("/home")
             else:
                 return redirect("/wrong")
     return render_template("page.html")
 
+def create_log(action, history=None):
+
+    whathappend = log(
+        db_event_name=action,
+        model_name="User",
+        history=("db_event_name", "model_name") 
+    )
+    db.session.add(log)
+    db.session.commit()
+    print(log)
+        
+
 
 @app.route("/home", methods=["GET", "POST"])
 def home():
+
     if request.method == "POST":
         action = request.form.get("action")
 
-        if action == "MOTHERBOARD":
-            pass
-
-        if action == "CPU":
-            pass
-
-        if action == "GPU":
-            pass
-
-        if action == "PSU":
-            pass
-
-        if action == "SSD":
-            pass
-
-        if action == "HARDDRIVE":
-            pass
-
-        if action == "RAM":
-            pass
-
-        if action == "CASE":
-            pass
-
-        if action == "CPUCOOLER":
+       
+        if action == "motherboard":
             pass
 
 
     return render_template("home.html")
-        
+    
+
 
 @app.route("/wrong")
 def wrong ():

@@ -21,6 +21,8 @@ password_hash VARCHAR(255) NOT NULL,
 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+dette table over er fjernet
+
 INSERT INTO users (username, email, password_hash)
 VALUES
 ('linusman', 'linus@example.com', 'krok}987653222yourhashedpasswordexamplehere8503045');
