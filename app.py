@@ -18,7 +18,7 @@ class User(db.Model):
 class log(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     model_name = db.Column(db.String(100), nullable=True)
-    history = db.Column(db.String(1000), nullable=False)
+    history = db.Column(db.String(100), nullable=False)
     db_event_name = db.Column(db.String(50), nullable=False)
 
 @app.route("/", methods=["GET", "POST"])
@@ -28,6 +28,8 @@ def index():
         password = request.form.get("password")
         action = request.form.get("action")
 
+        print(f"DEBUG -> Username: {username}, Password: {password}, Action: {action}")
+        
 
         if action  == "register":
             existing_user = User.query.filter_by(username=username).first()
@@ -42,7 +44,6 @@ def index():
                 return redirect("/wrong")
             #spesifisrer at username må være string
             new_user = User(username=username, password=password)
-            action = "register"
             print("REGISTER")
             db.session.add(new_user)
             db.session.commit()
@@ -51,14 +52,13 @@ def index():
         elif action == "login":
             user = User.query.filter_by(username=username).first()
             if user and user.password == password:
-                action = "login"
                 print("LOGIN")
                 return redirect ("/home")
             else:
                 return redirect("/wrong")
     return render_template("page.html")
 
-def create_log(action, history=None):
+#def create_log(User, action, history=None):
 
     whathappend = log(
         db_event_name=action,

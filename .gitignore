@@ -5,6 +5,5 @@ DB_PASSWORD=6548
 DB_NAME=PCdatabaseflask
 
 
-
 ip windows: 10.2.1.169
 ip linux: 10.200.3.16
