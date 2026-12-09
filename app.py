@@ -142,6 +142,11 @@ def shoppingcart():
             return redirect("/handlekurv")
 
         if action == "reset":
+            if "user_id" not in session:
+                return redirect("/motherboard")
+            
+            user_id = session["user_id"]
+            User_to_reset = handlekurv.query.get_or_404(handlekurv)
             
 
     items = handlekurv.query.all()
