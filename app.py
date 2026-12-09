@@ -15,12 +15,6 @@ class User(db.Model):
     username = db.Column(db.String(100), unique=True, nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
-class log(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    model_name = db.Column(db.String(100), nullable=True)
-    history = db.Column(db.String(100), nullable=False)
-    db_event_name = db.Column(db.String(50), nullable=False)
-
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -58,32 +52,34 @@ def index():
                 return redirect("/wrong")
     return render_template("page.html")
 
-#def create_log(User, action, history=None):
 
-    whathappend = log(
-        db_event_name=action,
-        model_name="User",
-        history=("db_event_name", "model_name") 
-    )
-    db.session.add(log)
-    db.session.commit()
-    print(log)
         
 
 
 @app.route("/home", methods=["GET", "POST"])
 def home():
-
     if request.method == "POST":
         action = request.form.get("action")
+        category = request.form.get("category")
 
-       
-        if action == "motherboard":
-            pass
+        if category == "motherboard":
+            return redirect("/motherboard")
 
 
     return render_template("home.html")
-    
+
+@app.route("/motherboard", methods=["GET", "POST"])
+def motherboard():
+    if request.method == "POST":
+        action = request.form.get("action")
+        category = request.form.get("category")
+
+        if action == "refresh":
+            return redirect("/home")
+
+        if
+
+    return render_template("motherboard.html")    
 
 
 @app.route("/wrong")

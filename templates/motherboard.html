@@ -1,0 +1,119 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+
+
+    <div class="produkter">
+        <form method="POST">
+
+                        <!-- MOTHERBOARD -->
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="6490" class="crt-btn">ASUS ROG Strix X870E-E GAMING WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2990" class="crt-btn">Gigabyte B850 GAMING WF6 Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="3490" class="crt-btn">ASUS X870 MAX GAMING WIFI7 Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="3290" class="crt-btn">Asus TUF Gaming B850I WIFI NEO Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2490" class="crt-btn">Gigabyte B850 EAGLE WIFI6E Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2290" class="crt-btn">ASUS TUF GAMING B760-PLUS WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="5190" class="crt-btn">Asus ROG Strix Z890-F Gaming WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="3190" class="crt-btn">Gigabyte B650E AORUS STEALTH ICE Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2490" class="crt-btn">MSI MAG B650 TOMAHAWK WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="6290" class="crt-btn">MSI MPG X870E CARBON WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="1490" class="crt-btn">ASRock B650M Pro RS Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="6990" class="crt-btn">ASRock X870 Taichi Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2790" class="crt-btn">Gigabyte Z790 AORUS ELITE AX Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="2190" class="crt-btn">MSI PRO Z790-P WIFI Hovedkort</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="Motherboard" price="1790" class="crt-btn">ASUS PRIME B650M-A WIFI II Hovedkort</button>
+            </div>
+
+
+{% endblock %}
