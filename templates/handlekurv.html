@@ -1,0 +1,42 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+<div class="produkter">
+    <form method="POST">
+    <h1>Shopping Cart</h1>
+
+        {% for item in items %}
+        <div>
+            <p>{{ item.db_event_name }} - {{ item.db_event_price }} kr</p>
+        </div>
+        {% else %}
+        <p>Your cart is empty.</p>
+        {% endfor %}
+
+        <h2>Total: {{ total }} kr</h2>
+
+        <button type="submit" name="action" value="reset" class="crt-btn">Reset shoppingcart</button>
+        </form>
+    </div>
+</div>
+</div>
+
+
+
+{% endblock %}

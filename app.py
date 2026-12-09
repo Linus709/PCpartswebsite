@@ -15,6 +15,11 @@ class User(db.Model):
     username = db.Column(db.String(100), unique=True, nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
+class handlekurv(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    db_event_name = db.Column(db.String(100))
+    db_event_price = db.Column(db.String(100))
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -30,10 +35,10 @@ def index():
             if existing_user:
                 return redirect("/wrong")
 
-
             if not username.isalpha():
                 return redirect("/wrong")
             #spesifisrer at username må være string
+
             new_user = User(username=username, password=password)
             print("REGISTER")
             db.session.add(new_user)
@@ -61,27 +66,30 @@ def home():
         action = request.form.get("action")
         category = request.form.get("category")
 
-        if action == "refresh":
-            return redirect("/home")
-
         if category == "motherboard":
             return redirect("/motherboard")
 
-        if action == "delete":
-            if "user.id" not in session:
-                return redirect("/")
+        if action == "Motherboard":
+            return redirect("/motherboardinfo")
+
+        if action == "shoppingcart":
+            return redirect("/handlekurv")
+
+        if action == "refresh":
+            return redirect("/home")
+
+        elif action == "delete":
+            if "user_id" not in session:
+                return redirect("/motherboard")
 
             user_id = session["user_id"]
-            user_to_delete = User.query.get_or_404(user_id)
+            User_to_delete = User.query.get_or_404(user_id)
 
-            db.session.delete(user_to_delete)
+            db.session.delete(User_to_delete)
             db.session.commit()
             session.clear()
             print("user deleted!!!!!!")
             return redirect("/")
-        else:
-            print("didnt work!")
-            return redirect("/home")
 
 
     return render_template("home.html")
@@ -91,12 +99,21 @@ def motherboard():
     if request.method == "POST":
         action = request.form.get("action")
         category = request.form.get("category")
+        buy = request.form.get("buy")
 
         if action == "refresh":
             return redirect("/home")
 
         if action == "Motherboard":
             return redirect("/motherboardinfo")
+
+        if buy:
+            name, price = buy.split("|")
+            item = handlekurv(db_event_name=name, db_event_price=price)
+            db.session.add(item)
+            db.session.commit()
+            print("IT WORKED")
+            return redirect("/handlekurv")
 
     return render_template("motherboard.html")
 
@@ -108,8 +125,30 @@ def motherboardinfo():
         if action == "refresh:":
             return redirect("/home")
 
+        if action == "shoppingcart":
+            return redirect("/handlekurv")
+
     return render_template ("motherboardinfo.html") 
 
+@app.route("/handlekurv", methods=["GET", "POST"])
+def shoppingcart():
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        if action == "refresh:":
+            return redirect("/home")
+
+        if action == "shoppingcart":
+            return redirect("/handlekurv")
+
+        if action == "reset":
+            
+
+    items = handlekurv.query.all()
+    total = sum(int(i.db_event_price) for i in items if i.db_event_price)
+    return render_template("handlekurv.html", items=items, total=total)
+
+        
 
 
 
