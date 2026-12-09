@@ -1,0 +1,116 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="GPU" price="2190" class="crt-btn">ASUS Dual GeForce RTX 3050 V2 OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="5490" class="crt-btn">ASUS Prime Radeon RX 9070 GRE EVO OC Edition 12 GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="31990" class="crt-btn">Gigabyte GeForce RTX 5090 WINDFORCE OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="5690" class="crt-btn">Gigabyte Radeon RX 9070 GRE GAMING OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="4690" class="crt-btn">Gainward GeForce RTX 5060 Ti Ghost</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="7990" class="crt-btn">ASUS UGen Intel Arc Pro B70 32GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="1990" class="crt-btn">Asrock Intel Arc B570 Challenger 10GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="4590" class="crt-btn">PNY GeForce RTX 5060 Ti OC Dual Fan</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="11990" class="crt-btn">MSI GeForce RTX 5070 Ti GAMING TRIO OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="17990" class="crt-btn">ASUS TUF Gaming GeForce RTX 5080 OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="6490" class="crt-btn">Zotac GeForce RTX 5070 Twin Edge OC</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="7490" class="crt-btn">Sapphire Pulse Radeon RX 9070 XT 16GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="4690" class="crt-btn">PowerColor Hellhound Radeon RX 9060 XT 16GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="3490" class="crt-btn">Gigabyte GeForce RTX 5060 WINDFORCE OC 8GB</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="GPU" price="2990" class="crt-btn">MSI GeForce RTX 4060 VENTUS 2X BLACK OC</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

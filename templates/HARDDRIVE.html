@@ -1,0 +1,117 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="790" class="crt-btn">Seagate BarraCuda 2TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="1290" class="crt-btn">WD Blue 4TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="990" class="crt-btn">Toshiba P300 3TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="2490" class="crt-btn">Seagate IronWolf 8TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="1890" class="crt-btn">WD Red Plus 6TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="4290" class="crt-btn">Seagate Exos X18 16TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="2990" class="crt-btn">Toshiba N300 10TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="3690" class="crt-btn">WD Gold 12TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="590" class="crt-btn">Seagate BarraCuda 1TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="790" class="crt-btn">WD Blue 2TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="1790" class="crt-btn">Toshiba X300 6TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="3590" class="crt-btn">Seagate IronWolf Pro 12TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="2690" class="crt-btn">WD Red Pro 8TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="4990" class="crt-btn">Seagate Exos X20 20TB Harddisk</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="HARDDRIVE" price="1290" class="crt-btn">WD Purple 4TB Harddisk</button>
+            </div>
+
+        </form>
+    </div>
+
+{% endblock %}

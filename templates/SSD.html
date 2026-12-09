@@ -1,0 +1,116 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="SSD" price="2790" class="crt-btn">Samsung 990 PRO 2TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1490" class="crt-btn">WD Black SN850X 1TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="2390" class="crt-btn">Crucial T500 2TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="890" class="crt-btn">Kingston NV3 1TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="3490" class="crt-btn">Corsair MP700 PRO 2TB PCIe 5.0 SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1790" class="crt-btn">Seagate FireCuda 530 1TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1890" class="crt-btn">Lexar NM790 2TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1390" class="crt-btn">Solidigm P44 Pro 1TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1590" class="crt-btn">Samsung 980 PRO 1TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="690" class="crt-btn">WD Black SN770 500GB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1590" class="crt-btn">Crucial P3 Plus 2TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="2290" class="crt-btn">Kingston KC3000 2TB NVMe SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1290" class="crt-btn">Samsung 870 EVO 1TB SATA SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="790" class="crt-btn">Crucial MX500 500GB SATA SSD</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="SSD" price="1090" class="crt-btn">SanDisk Ultra 3D 1TB SATA SSD</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

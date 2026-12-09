@@ -1,0 +1,116 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="CPU" price="1990" class="crt-btn">AMD Ryzen 5 7500 Box</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="26990" class="crt-btn">AMD Ryzen Threadripper 7970X Tray</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="3990" class="crt-btn">AMD Ryzen 7 7700X3D CPU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="4690" class="crt-btn">Intel Core Ultra 7 270K Plus 3.7GHz prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="3190" class="crt-btn">Intel Core Ultra 5 250KF Plus 4.2GHz prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="5990" class="crt-btn">AMD Ryzen 7 9850X3D prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="19990" class="crt-btn">AMD Ryzen Threadripper PRO 9955WX</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="6290" class="crt-btn">Intel Core Ultra 9 285 CPU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="2490" class="crt-btn">AMD Ryzen 5 9600X prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="3490" class="crt-btn">AMD Ryzen 7 9700X prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="7490" class="crt-btn">AMD Ryzen 9 9950X3D prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="1090" class="crt-btn">AMD Ryzen 5 5600 Box</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="2790" class="crt-btn">Intel Core i5-14600K prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="3990" class="crt-btn">Intel Core i7-14700K prosessor</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="CPU" price="3790" class="crt-btn">Intel Core Ultra 7 265K prosessor</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

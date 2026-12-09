@@ -30,9 +30,6 @@ def index():
             if existing_user:
                 return redirect("/wrong")
 
-            if not password.isdigit():
-                return redirect("/wrong")
-            #spesifisrer at password må være integer
 
             if not username.isalpha():
                 return redirect("/wrong")
@@ -47,6 +44,8 @@ def index():
             user = User.query.filter_by(username=username).first()
             if user and user.password == password:
                 print("LOGIN")
+                session.clear()
+                session["user_id"] = user.id
                 return redirect ("/home")
             else:
                 return redirect("/wrong")
@@ -62,8 +61,27 @@ def home():
         action = request.form.get("action")
         category = request.form.get("category")
 
+        if action == "refresh":
+            return redirect("/home")
+
         if category == "motherboard":
             return redirect("/motherboard")
+
+        if action == "delete":
+            if "user.id" not in session:
+                return redirect("/")
+
+            user_id = session["user_id"]
+            user_to_delete = User.query.get_or_404(user_id)
+
+            db.session.delete(user_to_delete)
+            db.session.commit()
+            session.clear()
+            print("user deleted!!!!!!")
+            return redirect("/")
+        else:
+            print("didnt work!")
+            return redirect("/home")
 
 
     return render_template("home.html")
@@ -77,9 +95,22 @@ def motherboard():
         if action == "refresh":
             return redirect("/home")
 
-        if
+        if action == "Motherboard":
+            return redirect("/motherboardinfo")
 
-    return render_template("motherboard.html")    
+    return render_template("motherboard.html")
+
+@app.route("/motherboardinfo", methods=["GET", "POST"])
+def motherboardinfo():
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        if action == "refresh:":
+            return redirect("/home")
+
+    return render_template ("motherboardinfo.html") 
+
+
 
 
 @app.route("/wrong")

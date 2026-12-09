@@ -1,0 +1,116 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="PSU" price="890" class="crt-btn">Phanteks AMP GH 650W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1390" class="crt-btn">Corsair RM850e 850W 80+ Gold PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="2290" class="crt-btn">be quiet! Straight Power 12 1000W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1490" class="crt-btn">Seasonic FOCUS GX-750 750W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="990" class="crt-btn">MSI MAG A750GL PCIE5 750W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="3990" class="crt-btn">ASUS ROG Thor 1200W Platinum II PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1090" class="crt-btn">Cooler Master MWE Gold 850 V2 PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1090" class="crt-btn">Gigabyte UD850GM PG5 850W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="2090" class="crt-btn">Corsair RM1000x 1000W 80+ Gold PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="3490" class="crt-btn">Seasonic PRIME TX-1000 1000W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1190" class="crt-btn">be quiet! Pure Power 12 M 750W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1490" class="crt-btn">NZXT C850 850W 80+ Gold PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="2290" class="crt-btn">Thermaltake Toughpower GF3 1200W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1590" class="crt-btn">EVGA SuperNOVA 850 G6 850W PSU</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="PSU" price="1790" class="crt-btn">Fractal Design Ion+ 2 Platinum 760W PSU</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

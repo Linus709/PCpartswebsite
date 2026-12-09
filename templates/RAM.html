@@ -1,0 +1,116 @@
+{% extends 'index.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<header class="top-navbar">
+    <div class="logo">PartPilot</div>
+    <div class="navbar">
+        <form method="POST" class="nav-links-form">
+            <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
+            <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
+            <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
+        </form>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="navbarselect">
+        <form method="POST">
+            <h1>PC Parts Selection</h1>
+            <p>Motherboard</p>
+            <div>
+                <button type="submit" name="category" value="motherboard" class="crt-btn">Motherboard</button>
+            </div>
+            <p>CPU</p>
+            <div>
+                <button type="submit" name="category" value="CPU" class="crt-btn">CPU</button>
+            </div>
+            <p>GPU</p>
+            <div>
+                <button type="submit" name="category" value="GPU" class="crt-btn">GPU</button>
+            </div>
+            <p>PSU</p>
+            
+            <div>
+                <button type="submit" name="category" value="PSU" class="crt-btn">PSU</button>
+            </div>
+            <p>SSD</p>
+            <div>
+                <button type="submit" name="category" value="SSD" class="crt-btn">SSD</button>
+            </div>
+            <p>HARDDRIVE</p>
+            <div>
+                <button type="submit" name="category" value="HARDDRIVE" class="crt-btn">HARDDRIVE</button>
+            </div>
+            <p>RAM</p>
+            <div>
+                <button type="submit" name="category" value="RAM" class="crt-btn">RAM</button>
+            </div>
+            <p>CASE</p>
+            <div>
+                <button type="submit" name="category" value="CASE" class="crt-btn">CASE</button>
+            </div>
+            <p>CPUCOOLER</p>
+            <div>
+                <button type="submit" name="category" value="CPUCOOLER" class="crt-btn">CPUCOOLER</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="produkter">
+        <form method="POST">
+            <div>
+                <button type="submit" name="action" value="RAM" price="1990" class="crt-btn">Corsair Vengeance 32GB DDR5-6000 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="2390" class="crt-btn">G.Skill Trident Z5 RGB 32GB DDR5-6400 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="990" class="crt-btn">Kingston FURY Beast 16GB DDR5-5600 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="3790" class="crt-btn">Crucial Pro 64GB DDR5-5600 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1890" class="crt-btn">TeamGroup T-Force Delta RGB 32GB DDR5-6000 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1090" class="crt-btn">Patriot Viper Venom 16GB DDR5-6000 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="5490" class="crt-btn">Corsair Dominator Titanium 64GB DDR5-6600 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1790" class="crt-btn">ADATA XPG Lancer 32GB DDR5-6000 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1690" class="crt-btn">G.Skill Ripjaws S5 32GB DDR5-5600 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="2190" class="crt-btn">Kingston FURY Renegade 32GB DDR5-6400 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="3990" class="crt-btn">Corsair Vengeance RGB 64GB DDR5-6000 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="590" class="crt-btn">Crucial 16GB DDR4-3200 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1190" class="crt-btn">G.Skill Ripjaws V 32GB DDR4-3600 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="690" class="crt-btn">Corsair Vengeance LPX 16GB DDR4-3200 RAM</button>
+            </div>
+            <div>
+                <button type="submit" name="action" value="RAM" price="1790" class="crt-btn">TeamGroup T-Create Expert 32GB DDR5-6000 RAM</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}
