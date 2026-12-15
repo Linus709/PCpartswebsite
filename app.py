@@ -227,43 +227,46 @@ PRODUCTS = {
 
 @app.route("/home", methods=["GET", "POST"])
 def home():
-    if request.method == "POST":
-        action = request.form.get("action")
-        category = request.form.get("category")
-        buy = request.form.get("buy")
+        selected = None
 
-        if buy:
-            name, price = buy.split("|")
-            item = handlekurv(db_event_name=name, db_event_price=price)
-            db.session.add(item)
-            db.session.commit()
-            print("IT WORKED")
-            return redirect("/handlekurv")
+        if request.method == "POST":
+            action = request.form.get("action")
+            category = request.form.get("category")
+            buy = request.form.get("buy")
 
-        if category in PRODUCTS:
-            selected = category
-
-        if action == "shoppingcart":
-            return redirect("/handlekurv")
-
-        if action == "refresh":
-            return redirect("/home")
-
-        elif action == "delete":
-            if "user_id" not in session:
+            if buy:
+                name, price = buy.split("|")
+                item = handlekurv(db_event_name=name, db_event_price=price)
+                db.session.add(item)
+                db.session.commit()
+                print("Item added to handlekurv")
                 return redirect("/home")
 
-            user_id = session["user_id"]
-            User_to_delete = User.query.get_or_404(user_id)
+            if category in PRODUCTS:
+                selected = category
 
-            db.session.delete(User_to_delete)
-            db.session.commit()
-            session.clear()
-            print("user deleted!!!!!!")
-            return redirect("/")
+            if action == "shoppingcart":
+                return redirect("/handlekurv")
 
+            if action == "refresh":
+                return redirect("/home")
 
-    return render_template("home.html", PRODUCTS=PRODUCTS)
+            elif action == "delete":
+                if "user_id" not in session:
+                    return redirect("/home")
+
+                user_id = session["user_id"]
+                User_to_delete = User.query.get_or_404(user_id)
+
+                db.session.delete(User_to_delete)
+                db.session.commit()
+                session.clear()
+                print("user deleted!!!!!!")
+                return redirect("/")
+
+        items = handlekurv.query.all()
+        total = sum(int(i.db_event_price) for i in items if i.db_event_price)
+        return render_template("home.html", PRODUCTS=PRODUCTS, selected=selected, items=items, total=total)
 
 
 
@@ -286,20 +289,19 @@ def shoppingcart():
     if request.method == "POST":
         action = request.form.get("action")
 
-        if action == "refresh:":
+        if action == "refresh":
             return redirect("/home")
 
         if action == "shoppingcart":
             return redirect("/handlekurv")
 
         if action == "reset":
-            if "user_id" not in session:
-                return redirect("/motherboard")
+            handlekurv.query.delete()
+            db.session.commit()
+
+            print("handlekurv reset!")
+            return redirect("/handlekurv")
             
-            user_id = session["user_id"]
-            User_to_reset = handlekurv.query.get_or_404(handlekurv)
-
-
     items = handlekurv.query.all()
     total = sum(int(i.db_event_price) for i in items if i.db_event_price)
     return render_template("handlekurv.html", items=items, total=total)
