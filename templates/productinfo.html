@@ -13,17 +13,41 @@
             <button type="submit" name="action" value="refresh" class="nav-link-btn">Homepage</button>
             <button type="submit" name="action" value="shoppingcart" class="nav-link-btn">Shoppingcart</button>
             <button type="submit" name="action" value="profile" class="nav-link-btn">Profile</button>
-            <button type="submit" name="action" value="delete" class="crt-btn">DELETE USER</button>
         </form>
     </div>
 </header>
 
-<div class="productinfo">
-    <form method="POST">
-        
-        <button type="submit" name="buy" value="{{ p.name }}|{{ p.price }}" class="crt-btn">
-            {{ p.name }} <span class="price">{{ p.price }} kr</span>
-        </button>
-    </form>
+<div class="product_info">
+
+
+    <h1>{{ product.name }}</h1>
+
+    <h2> {{ product.price }} </h2>
+
+    <p> {{ product.description }}</p>
+
+    <h3> Product spesificaions under here </h3>
+
+    <p>Brand: {{ product.brand }}</p>
+
+    {% if product.socket %}
+        <p>socket: {{ product.socket }}</p>
+    {% endif %}
+
+    {% if product.chipset %}
+        <p>chipset: {{ product.chipset }}</p>
+    {% endif %}
+
+    {% if product.memory %}
+        <p>memory: {{ product.memory }}</p>
+    {% endif %}
+
+
+    {% if product.form_factor %}
+        <p>Form factor: {{ product.form_factor }}</p>
+    {% endif %}
+
+<img src="{{ url_for('static', filename='images/' + product.image) }}">
+    
 </div>
 {% endblock %}

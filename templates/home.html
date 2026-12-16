@@ -43,7 +43,9 @@
             <h2>{{ selected }}</h2>
             {% for p in PRODUCTS[selected] %}
                 <div>
-                    <button type="submit" name=""></button>
+                    <a href="{{ url_for('product_info', category=selected, item=p.item) }}">
+                        {{ p.name }}
+                    </a>
                 </div>
             {% endfor %}
         {% else %}
