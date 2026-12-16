@@ -43,9 +43,7 @@
             <h2>{{ selected }}</h2>
             {% for p in PRODUCTS[selected] %}
                 <div>
-                    <button type="submit" name="buy" value="{{ p.name }}|{{ p.price }}" class="crt-btn">
-                        {{ p.name }} <span class="price">{{ p.price }} kr</span>
-                    </button>
+                    <button type="submit" name=""></button>
                 </div>
             {% endfor %}
         {% else %}
@@ -55,3 +53,4 @@
     </div>
 
 {% endblock %}
+
