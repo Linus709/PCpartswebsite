@@ -47,7 +47,17 @@
         <p>Form factor: {{ product.form_factor }}</p>
     {% endif %}
 
+
 <img src="{{ url_for('static', filename='images/' + product.image) }}">
-    
+
 </div>
+
+<div class="buyfunction">
+    <form method="POST">
+
+        <button type="submit" name="action" value="buy" class="crt-btn">Buy product</button>
+        
+    </form>
+</div>
+
 {% endblock %}

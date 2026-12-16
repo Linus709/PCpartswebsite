@@ -73,7 +73,7 @@ PRODUCTS = {
         "chipset": "AMD X870E",
         "memory": "DDR5",
         "form_factor": "ATX",
-        "image": "rog_strix_x870e-e_gaming_wifi_main.webp"
+        "image": "rog_strix_x870e-e_gaming_wifi_main.webp",
     },
     {
         "name": "Gigabyte B850 GAMING WF6 Hovedkort",
@@ -578,19 +578,11 @@ PRODUCTS = {
 @app.route("/home", methods=["GET", "POST"])
 def home():
         selected = None
-
+        
         if request.method == "POST":
             action = request.form.get("action")
             category = request.form.get("category")
-            buy = request.form.get("buy")
 
-            if buy:
-                name, price = buy.split("|")
-                item = handlekurv(db_event_name=name, db_event_price=price)
-                db.session.add(item)
-                db.session.commit()
-                print("Item added to handlekurv")
-                return redirect("/home")
 
             if category in PRODUCTS:
                 selected = category
@@ -617,12 +609,14 @@ def home():
                 print("user deleted!!!!!!")
                 return redirect("/")
 
-        items = handlekurv.query.all()
-        total = sum(int(i.db_event_price) for i in items if i.db_event_price)
-        return render_template("home.html", PRODUCTS=PRODUCTS, selected=selected, items=items, total=total)
+        return render_template("home.html", PRODUCTS=PRODUCTS, selected=selected)
 
-@app.route("/product/<category>/<int:item>")
+
+
+@app.route("/product/<category>/<int:item>", methods=["GET", "POST"])
 def product_info(category, item):
+
+    selected = None
 
     if category not in PRODUCTS:
         return redirect("/home")
@@ -635,7 +629,23 @@ def product_info(category, item):
     if product is None:
         return redirect("/home")
 
-    return render_template("productinfo.html", product=product, PRODUCTS=PRODUCTS, category=category)
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        if action == "buy":
+            new_item = handlekurv(
+                db_event_name=product["name"],
+                db_event_price=str(product["price"])
+            )
+
+            db.session.add(new_item)
+            db.session.commit()
+            print("you added item to cart")
+            return redirect("/handlekurv")
+    
+    return render_template("productinfo.html", product=product, category=category, selected=selected)
+
+
 
 
 @app.route("/handlekurv", methods=["GET", "POST"])
